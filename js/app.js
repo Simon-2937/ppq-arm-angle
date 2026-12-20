@@ -579,11 +579,86 @@ ${detailLines || "| - | - | - | - | - | - | - | - |"}
       out.innerHTML = renderMarkdown(text);
       setStatus(status, "✅ 已由模型生成完成。", "ok");
     } catch (err) {
-      // 兜底：规则分析
+      // 兜底：规则分析 + 提供可复制的前置提示词，引导用户去其它 AI 获取回答
       const fb = ruleBasedAdvice(data);
-      out.innerHTML = `<div class="hint" style="color:var(--red);margin-bottom:10px">⚠ 模型调用失败：${esc(err.message || err)}。以下为基于规则的本地分析建议（可在设置里检查模型地址/密钥后重试）。</div>` + renderMarkdown(fb);
-      setStatus(status, "模型调用失败，已给出规则兜底建议。", "err");
+      out.innerHTML = renderFallbackPanel(err, prompt, fb);
+      bindFallbackPanel(prompt);
+      setStatus(status, "模型调用失败，已给出规则兜底建议，并提供可复制的 AI 提示词。", "err");
     }
+  }
+
+  /* ---- 模型不可用时的兜底面板：展示前置提示词 + 引导去其它 AI ---- */
+  const OTHER_AI = [
+    { name: "DeepSeek", url: "https://chat.deepseek.com/" },
+    { name: "Kimi", url: "https://kimi.moonshot.cn/" },
+    { name: "通义千问", url: "https://tongyi.aliyun.com/qianwen/" },
+    { name: "豆包", url: "https://www.doubao.com/chat/" },
+    { name: "ChatGPT", url: "https://chatgpt.com/" },
+    { name: "腾讯元宝", url: "https://yuanbao.tencent.com/chat" },
+  ];
+
+  function renderFallbackPanel(err, prompt, fb) {
+    const links = OTHER_AI.map(a =>
+      `<a class="ai-link" href="${a.url}" target="_blank" rel="noopener noreferrer">${esc(a.name)} ↗</a>`
+    ).join("");
+    const promptEsc = esc(prompt);
+    return `
+    <div class="fallback-panel">
+      <div class="fb-warn">⚠ 未能连接模型：${esc(err.message || err)}</div>
+
+      <div class="fb-section">
+        <div class="fb-title">① 这里有一份可直接使用的「前置提示词」</div>
+        <p class="fb-desc">复制下面的提示词，粘贴到任意 AI 对话网站，即可获得同等的训练建议。</p>
+        <textarea id="fbPrompt" class="fb-prompt" readonly rows="12">${promptEsc}</textarea>
+        <div class="fb-actions">
+          <button class="btn primary small" id="fbCopy">📋 复制提示词</button>
+          <span class="fb-copied" id="fbCopied" hidden>✅ 已复制</span>
+        </div>
+      </div>
+
+      <div class="fb-section">
+        <div class="fb-title">② 前往任一 AI 网站，粘贴并发送</div>
+        <p class="fb-desc">点击打开（会在新标签页），登录后直接 <b>Ctrl+V</b> 粘贴并发送即可。</p>
+        <div class="fb-links">${links}</div>
+        <p class="fb-tip">提示：在 AI 网站输入框按 <b>Ctrl+V</b> 粘贴；部分网站可能会限制超长文本，可分段粘贴。</p>
+      </div>
+
+      <div class="fb-section">
+        <div class="fb-title">③ 也可以先看看本站的规则分析（无需联网）</div>
+        <details class="fb-details">
+          <summary>展开本站基于规则的本地分析建议</summary>
+          <div class="ai-output">${renderMarkdown(fb)}</div>
+        </details>
+      </div>
+    </div>`;
+  }
+
+  function bindFallbackPanel(prompt) {
+    const btn = $("fbCopy");
+    const ta = $("fbPrompt");
+    if (!btn || !ta) return;
+    // 点击文本框即全选，方便手动复制
+    ta.addEventListener("click", () => ta.select());
+    btn.addEventListener("click", async () => {
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(prompt);
+        ok = true;
+      } catch (e) {
+        try {
+          ta.focus(); ta.select();
+          ok = document.execCommand("copy");
+        } catch (e2) { ok = false; }
+      }
+      const tip = $("fbCopied");
+      if (tip) {
+        tip.hidden = false;
+        clearTimeout(tip.__t);
+        tip.__t = setTimeout(() => (tip.hidden = true), 2600);
+      }
+      toast(ok ? "提示词已复制，去 AI 网站粘贴即可" : "复制失败，请手动全选文本后复制");
+      if (!ok) { ta.focus(); ta.select(); }
+    });
   }
 
   async function callOllama(prompt) {

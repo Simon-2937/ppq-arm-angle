@@ -205,6 +205,36 @@ td.actions { display: flex; gap: 6px; }
 .status { margin-top: 12px; font-size: 12.5px; color: var(--muted); min-height: 18px; }
 .status.err { color: var(--red); }
 .status.ok { color: var(--green); }
+
+/* ---------------- 模型不可用时的兜底面板 ---------------- */
+.fallback-panel { display: flex; flex-direction: column; gap: 18px; }
+.fb-warn {
+  background: rgba(248,113,113,.1); border: 1px solid rgba(248,113,113,.35);
+  color: #ffb4b4; padding: 11px 14px; border-radius: 10px; font-size: 13px; line-height: 1.5;
+}
+.fb-section { display: flex; flex-direction: column; gap: 8px; }
+.fb-title { font-size: 14px; font-weight: 700; color: var(--brand-2); }
+.fb-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.fb-prompt {
+  font-family: "Cascadia Code", Consolas, monospace; font-size: 12px; line-height: 1.55;
+  background: #0a1322; color: #cdd9ea; border: 1px solid var(--line);
+  border-radius: 10px; padding: 12px 14px; resize: vertical; white-space: pre;
+  width: 100%;
+}
+.fb-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fb-copied { font-size: 12.5px; color: var(--green); }
+.fb-links { display: flex; flex-wrap: wrap; gap: 9px; }
+.ai-link {
+  display: inline-block; padding: 8px 14px; border-radius: 9px; font-size: 13px;
+  color: #ffd7bd; text-decoration: none; border: 1px solid rgba(255,122,61,.4);
+  background: rgba(255,122,61,.1); transition: .16s;
+}
+.ai-link:hover { background: rgba(255,122,61,.2); border-color: var(--brand); transform: translateY(-1px); }
+.fb-tip { margin: 0; font-size: 11.5px; color: #6d82a2; }
+.fb-details { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: rgba(13,23,40,.5); }
+.fb-details summary { cursor: pointer; font-size: 13px; color: var(--text); font-weight: 500; }
+.fb-details[open] summary { margin-bottom: 8px; }
+
 .spinner {
   display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line);
   border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; margin-right: 6px;
