@@ -62,6 +62,26 @@ body {
 .side-stat strong { color: var(--brand-2); }
 .side-tip { margin-top: 10px; font-size: 11px; color: #5f7391; line-height: 1.5; }
 
+/* ---------------- 窄屏顶部导航 ---------------- */
+.mobile-nav {
+  display: none;
+  gap: 6px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mobile-nav .nav-item {
+  flex: 0 0 auto; padding: 9px 13px; font-size: 13px; white-space: nowrap;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 9px;
+}
+.mobile-nav .nav-item.active {
+  background: linear-gradient(90deg, rgba(255,122,61,.22), rgba(255,122,61,.06));
+  color: #ffd7bd; border-color: rgba(255,122,61,.55); font-weight: 600;
+}
+
 /* ---------------- 主区域 ---------------- */
 .main { flex: 1; min-width: 0; padding: 22px 28px 60px; }
 .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
@@ -248,10 +268,35 @@ td.actions { display: flex; gap: 6px; }
   .kpi-grid { grid-template-columns: repeat(3, 1fr); }
   .grid-2, .chart-grid { grid-template-columns: 1fr; }
   .chart-card.wide { grid-column: auto; }
+  .player-groups { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+}
+/* 窄屏：隐藏侧边栏，改用顶部横向导航 */
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .mobile-nav { display: flex; position: sticky; top: 0; z-index: 20;
+    background: rgba(11,17,32,.94); backdrop-filter: blur(8px);
+    padding: 10px 0 8px; margin: -16px -16px 14px; padding-left: 16px; padding-right: 16px; }
+  .main { padding: 16px; }
+  .topbar { flex-wrap: wrap; }
+  .topbar h2 { font-size: 19px; }
+  .topbar-actions { flex-wrap: wrap; }
+  .filters { gap: 12px; }
+  .filter-item select, .filter-item input { min-width: 120px; }
 }
 @media (max-width: 820px) {
-  .sidebar { display: none; }
   .main { padding: 16px; }
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .form-row { grid-template-columns: 1fr; }
+  .chart-card canvas { height: 220px; }
+  .chart-card.wide canvas { height: 240px; }
+  .player-groups { grid-template-columns: 1fr; }
+  .table-bar input { max-width: none; }
+}
+@media (max-width: 560px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi { padding: 12px; }
+  .kpi-value { font-size: 20px; }
+  .card { padding: 14px; border-radius: 12px; }
+  .mobile-nav { margin: -16px -16px 12px; }
+  .date-range { flex-wrap: wrap; }
 }

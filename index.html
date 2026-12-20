@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>乒乓球肘关节臂角训练数据平台</title>
-<link rel="stylesheet" href="css/styles.css?v=20261220c" />
+<link rel="stylesheet" href="css/styles.css?v=20261220d" />
 </head>
 <body>
 <div class="app">
@@ -34,7 +34,7 @@
         <span>数据存储</span><strong id="sideStorage">本地</strong>
       </div>
       <div class="side-stat">
-        <span>界面版本</span><strong id="sideVer">v20261220c</strong>
+        <span>界面版本</span><strong id="sideVer">v20261220d</strong>
       </div>
       <div class="side-tip">数据仅保存在本浏览器 localStorage，不会上传。</div>
     </div>
@@ -42,6 +42,15 @@
 
   <!-- ================= 主区域 ================= -->
   <main class="main">
+    <!-- 窄屏顶部导航（宽屏时隐藏） -->
+    <div class="mobile-nav" id="mobileNav">
+      <button class="nav-item active" data-view="input">📝 录入</button>
+      <button class="nav-item" data-view="dashboard">📊 可视化</button>
+      <button class="nav-item" data-view="records">🗂️ 记录</button>
+      <button class="nav-item" data-view="ai">🤖 AI 建议</button>
+      <button class="nav-item" data-view="guide">📖 说明</button>
+    </div>
+
     <header class="topbar">
       <div>
         <h2 id="viewTitle">录入训练记录</h2>
@@ -358,7 +367,7 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="js/charts.js?v=20261220c"></script>
-<script src="js/app.js?v=20261220c"></script>
+<script src="js/charts.js?v=20261220d"></script>
+<script src="js/app.js?v=20261220d"></script>
 </body>
 </html>
